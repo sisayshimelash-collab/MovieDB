@@ -1,0 +1,258 @@
+/** Header Style */
+.header {
+  background: transparent;
+  padding: 16px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: blur(1.5px);
+  /* background-color: black; */
+}
+.scrolled {
+  background-color: #1f1f1fca;
+  transition: background-color 0.5s ease;
+}
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 40px;
+  gap: 40px;
+}
+
+/** Logo style */
+.logo {
+  flex-shrink: 0;
+  width: 100px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.logo:hover {
+  opacity: 0.7;
+}
+
+/** Navigation Bar style */
+.nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex: 1;
+}
+.navLink {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+  color: #f5f5f1;
+}
+.navLink:hover {
+  color: #b3b3b0;
+}
+
+/** Right side Section style */
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+/** search button style */
+.searchInput {
+  width: 0;
+  opacity: 0;
+  padding: 0;
+  margin-left: 8px;
+  border: none;
+  outline: none;
+  border-radius: 5px;
+  font-size: 14px;
+  background: #1f1f1f;
+  color: white;
+  transition: all 0.5s ease;
+}
+.searchContainer:hover .searchInput {
+  width: 200px;
+  opacity: 1;
+  padding: 8px 12px;
+  border: 1px solid #404040;
+}
+.searchInput:focus {
+  width: 200px;
+  opacity: 1;
+  padding: 8px 12px;
+  border: 1px solid #404040;
+}
+.searchInput::placeholder {
+  color: #9a9898;
+}
+.searchContainer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+.searchButton,
+.bellButton {
+  position: relative;
+  background: none;
+  border: none;
+  color: #f5f5f1;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+.searchButton:hover,
+.bellButton:hover,
+.profileContainer > button:hover,
+.profileAvatar:hover {
+  color: #b3b3b0;
+}
+.notify {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 13px;
+  height: 13px;
+  background-color: red;
+  border-radius: 40%;
+}
+
+/** Dropdown Menu style */
+.profileContainer {
+  position: relative;
+}
+.profileContainer > button {
+  background: none;
+  border: none;
+  color: #f5f5f1;
+  cursor: pointer;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 4px;
+  transition: color 0.3s ease;
+}
+.profileAvatar {
+  color: #f5f5f1;
+  width: 32px;
+  height: 32px;
+  background-color: #7f7d7d;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.profileMenu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  background: #1f1f1f;
+  border: 1px solid #404040;
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 180px;
+  box-shadow: 0 8px 12px #0000;
+  animation: slideDown 0.5s ease-out;
+}
+.profileMenuItem {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  color: #f5f5f1;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+}
+.profileMenuItem:hover {
+  background: #404040;
+}
+.profileMenuDivider {
+  border: none;
+  border-top: 1px solid #404040;
+  margin: 8px 0;
+}
+
+/** Responsive Design */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 24px;
+    gap: 24px;
+  }
+  .nav {
+    gap: 16px;
+  }
+  .navLink {
+    font-size: 13px;
+  }
+  .rightSection {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .searchContainer:hover .searchInput,
+  .searchInput:focus {
+    width: 140px;
+  }
+  .rightSection,
+  .searchContainer {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+    gap: 16px;
+  }
+  .nav {
+    display: none;
+  }
+  .logo {
+    width: 80px;
+  }
+  .rightSection {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .searchInput {
+    width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+  .logo {
+    width: 70px;
+  }
+  .rightSection {
+    gap: 12px;
+  }
+  .searchContainer:hover .searchInput,
+  .searchInput:focus {
+    width: 120px;
+    font-size: 11px;
+  }
+}

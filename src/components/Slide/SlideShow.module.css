@@ -1,0 +1,52 @@
+.title {
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 8px 4px;
+}
+
+.row {
+  position: relative;
+  overflow: hidden;
+}
+
+.row :global(.swiper) {
+  height: 240px;
+  padding: 40px 50px;
+  overflow: visible;
+  box-sizing: border-box;
+ 
+}
+
+.row :global(.swiper-slide) {
+  display: flex;
+  align-items: center;
+  height: auto;
+  overflow: visible;
+}
+
+.row :global(.swiper-button-prev),
+.row :global(.swiper-button-next) {
+  background: rgba(0, 0, 0, 0.6) !important;
+  color: rgb(178, 3, 3) !important;
+  width: 36px !important;
+  height: 60px !important;
+  border-radius: 4px;
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.row :global(.swiper-button-prev::after),
+.row :global(.swiper-button-next::after) {
+  font-size: 14px !important;
+  color: inherit !important;
+}
+
+.row:hover :global(.swiper-button-prev),
+.row:hover :global(.swiper-button-next) {
+  opacity: 1;
+  pointer-events: auto;
+}

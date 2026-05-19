@@ -1,0 +1,125 @@
+.cardWrapper {
+  padding-top: 30px;
+  position: relative;
+  width: 300px;
+  height: 192px;
+  cursor: pointer;
+  overflow: visible;
+  transition: transform 0.2s ease;
+  z-index: 1;
+}
+.poster {
+  width: 100%;
+  height: 140px;
+  border-radius: 4px;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s ease;
+}
+.hoverCard {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.5);
+  width: 320px;
+  min-height: 300px;
+  height: auto;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0px 20px 40px #000;
+
+  /* hidden by default */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
+
+  /* Optimization */
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  pointer-events: none;
+  z-index: 999999;
+}
+.cardWrapper:hover .hoverCard {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) scale(0.85);
+  pointer-events: auto;
+}
+.hoverCard:hover {
+  opacity: 1;
+  visibility: visible;
+transform: translateX(-50%) scale(1);
+  pointer-events: auto;
+}
+.hoverImage {
+  width: 100%;
+  height: 160px;
+  border-radius: 8px 8px 0 0;
+  object-fit: cover;
+  display: block;
+}
+.badge {
+  background-color: red;
+  color: white;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  display: inline-block;
+  margin: 10px 0 0 12px;
+  font-weight: 500;
+}
+.buttonRow {
+  display: flex;
+  gap: 8px;
+  margin: 12px;
+  align-items: center;
+}
+.metaRow {
+  color: white;
+  display: flex;
+  gap: 10px;
+  margin: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.rightButton {
+  background: #000;
+  border-radius: 50%;
+  border: 1px solid #555;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.rightButton:hover {
+  background: #333;
+  background-color: #777;
+}
+.leftButton {
+  transform: scale(1.05);
+  border-radius: 50%;
+  border: 1px solid #555;
+}
+.leftButton:hover {
+  background: #333;
+  background-color: #777;
+}
+.genre {
+  color: #bbb;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 6px 12px 12px;
+}
+.dot {
+  color: #bbb;
+  margin: 0 4px;
+}
